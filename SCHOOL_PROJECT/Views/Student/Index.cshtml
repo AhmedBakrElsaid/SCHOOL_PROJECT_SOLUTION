@@ -1,0 +1,28 @@
+﻿@model List<Student>
+<link href="~/css/table.css" rel="stylesheet" />
+
+
+<table>
+    <tr>
+        <th>
+            Student Name
+        </th>
+        <th>
+            Student Age
+        </th>
+    </tr>
+    @foreach ( Student student in Model)
+    {
+        <tr>
+            <td>
+                @student.StudentName
+            </td>
+            <td>
+                @student.StudentAge
+            </td>
+        </tr>
+    }
+</table>
+
+
+
