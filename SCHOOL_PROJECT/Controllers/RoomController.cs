@@ -18,7 +18,7 @@ namespace SCHOOL_PROJECT.Controllers
         public ActionResult Index()
         {
             List<Room> rooms = _roomRepository.GetAllRooms();
-            return View();
+            return View(rooms);
         }
 
         [HttpGet]
@@ -36,7 +36,8 @@ namespace SCHOOL_PROJECT.Controllers
             {
                 _roomRepository.Create(room);
             }
-            return View();
+            List<Room> rooms = _roomRepository.GetAllRooms();
+            return View("Index",rooms);
         }
 
         public ActionResult Delete(int id)
@@ -45,7 +46,9 @@ namespace SCHOOL_PROJECT.Controllers
             {
                 _roomRepository.Delete(id);
             }
-            return View();
+            List<Room> rooms = _roomRepository.GetAllRooms();
+            return View("Index", rooms);
+            
         }
     }
 }

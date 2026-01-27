@@ -1,5 +1,35 @@
-﻿@{
-    ViewData["Title"] = "Index";
-}
+﻿@model List<Room>
 
-<h1>Index</h1>
+<link href="~/css/table.css" rel="stylesheet" />
+
+<a class="nav-link text-dark" asp-area="" asp-controller="Room" asp-action="Create">Add New Room</a>
+<br />
+@* <a href="/Student/Create">Add New Student</a> *@
+
+<table>
+    <tr>
+        <th>
+            Room Name
+        </th>
+        
+        <th>
+            Delete
+        </th>
+    </tr>
+    @foreach (Room room in Model)
+    {
+        <tr>
+            <td>
+                @room.RoomNumber
+            </td>
+            
+            <td>
+                <a href="/Room/Delete/@room.RoomId">X</a>
+            </td>
+        </tr>
+    }
+</table>
+
+
+
+

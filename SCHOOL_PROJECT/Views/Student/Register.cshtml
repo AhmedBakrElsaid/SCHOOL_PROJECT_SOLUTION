@@ -1,5 +1,39 @@
-﻿@{
-    ViewData["Title"] = "Register";
-}
+﻿@model SCHOOL_PROJECT.Models.ViewModels.StudentCourseVM
 
-<h1>Register</h1>
+@* <link href="~/css/table.css" rel="stylesheet" /> *@
+<a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Back To Home Page</a>
+
+<div class="container">
+    <form action="Register" method="post">
+        <div class="row">
+            <div class="col-25">
+                <label for="students">Students</label> 
+            </div>
+            <div class="col-75">
+                <select id="students" name="Id">
+                    @foreach (Student student in Model.Students)
+                    {
+                        <option value="@student.Id">@student.StudentName</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-25">
+                <label for="Courses">Courses</label>
+            </div>
+            <div class="col-75">
+                <select id="Courses" name="CourseId">
+                    @foreach (Course course in Model.Courses)
+                    {
+                        <option value="@course.CourseId">@course.CourseName</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="row">
+            <input type="submit" value="Register" />
+    </form>
+</div>
+
+<link href="~/css/formdesign.css" rel="stylesheet" />

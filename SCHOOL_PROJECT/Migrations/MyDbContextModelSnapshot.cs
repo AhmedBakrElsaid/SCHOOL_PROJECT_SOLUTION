@@ -68,6 +68,9 @@ namespace SCHOOL_PROJECT.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<string>("PhotoName")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("StudentAge")
                         .HasColumnType("int");
 

@@ -1,5 +1,31 @@
-﻿@{
-    ViewData["Title"] = "Create";
-}
+﻿
+<div class="container">
+    <form action="Create" method="post">
 
-<h1>Create</h1>
+        <div class="row">
+            <div class="col-25">
+                <label for="TeacherName">Teacher Name</label>
+            </div>
+            <div class="col-75">
+                <input type="text" id="TeacherName" name="TeacherName" placeholder="Your name.." required>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-25">
+                <label for="age">Age</label>
+            </div>
+            <div class="col-75">
+                <input type="text" id="age" name="TeacherAge" placeholder="Your Age.." required>
+            </div>
+        </div>
+        
+        <div class="row">
+            <input type="submit" value="Submit">
+        </div>
+
+    </form>
+
+</div>
+
+<link href="~/css/formdesign.css" rel="stylesheet" />

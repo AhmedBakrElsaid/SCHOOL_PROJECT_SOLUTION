@@ -18,7 +18,7 @@ namespace SCHOOL_PROJECT.Controllers
         public ActionResult Index()
         {
             List<Teacher> teachers = _teacherRepository.GetAllTeachers();
-            return View();
+            return View(teachers);
         }
 
         [HttpGet]
@@ -35,8 +35,8 @@ namespace SCHOOL_PROJECT.Controllers
             {
                 _teacherRepository.Create(teacher);
             }
-            
-            return View();
+            List<Teacher> teachers = _teacherRepository.GetAllTeachers();
+            return View("Index",teachers);
         }
 
         public ActionResult Delete (int id)
@@ -45,8 +45,8 @@ namespace SCHOOL_PROJECT.Controllers
             {
                 _teacherRepository.Delete(id);
             }
-                
-            return View();
+            List<Teacher> teachers = _teacherRepository.GetAllTeachers();
+            return View("Index", teachers);
         }
     }
 }

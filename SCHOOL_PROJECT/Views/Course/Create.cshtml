@@ -1,5 +1,46 @@
-﻿@{
-    ViewData["Title"] = "Create";
-}
+﻿@model List<Teacher>
 
-<h1>Create</h1>
+<div class="container">
+    <form action="Create" method="post">
+
+        <div class="row">
+            <div class="col-25">
+                <label for="CourseName">Course Name</label>
+            </div>
+            <div class="col-75">
+                <input type="text" id="CourseName" name="CourseName" placeholder="Course name.." maxlength="10">
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-25">
+                <label for="CourseCapacity">Capacity</label>
+            </div>
+            <div class="col-75">
+                <input type="text" id="CourseCapacity" name="CourseCapacity"  max="25" min="0">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-25">
+                <label for="Teacher">Select Teacher</label>
+            </div>
+            <div class="col-75">
+                <select id="Teacher" name="TeacherId">
+                    @foreach(Teacher teacher in Model)
+                    {
+                        <option value="@teacher.TeacherId">@teacher.TeacherName</option>
+                    }
+                    
+                </select>
+            </div>
+        </div>
+
+        <div class="row">
+            <input type="submit" value="Submit">
+        </div>
+
+    </form>
+
+</div>
+
+<link href="~/css/formdesign.css" rel="stylesheet" />
